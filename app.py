@@ -115,4 +115,4 @@ def alerts():
 def logout():session.clear();return redirect('/login')
 init()
 if __name__=='__main__':
- threading.Thread(target=worker,daemon=True).start();app.run(host='0.0.0.0',port=8000,debug=False)
+ threading.Thread(target=worker,daemon=True).start();app.run(host='0.0.0.0',port=int(os.getenv('PORT','8000')),debug=False)
